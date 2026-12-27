@@ -1,7 +1,6 @@
 /* ================================================================
    PORTFÓLIO PESSOAL - Guilherme Vicente Justino
    Disciplina: Fundamentos da Programação Web - UNINTER
-   RU: 5469817
    Arquivo: css/style.css
 ================================================================ */
 
@@ -315,36 +314,11 @@ a:hover { color: var(--color-accent); }
   line-height: 1.15;
   margin-bottom: 0.75rem;
 }
-[data-theme="dark"] .hero-name { color: var(--color-text); }
 
 .hero-tagline {
   font-size: 1.1rem;
   color: var(--color-muted);
   margin-bottom: 1.25rem;
-}
-
-.hero-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.75rem;
-}
-
-.badge {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 0.35rem 0.9rem;
-  border-radius: 50px;
-  transition: all var(--transition);
-}
-.badge:hover {
-  background: var(--color-secondary);
-  color: #fff;
-  border-color: var(--color-secondary);
-  transform: translateY(-2px);
 }
 
 /* Botões de ação */
@@ -377,12 +351,11 @@ a:hover { color: var(--color-accent); }
   color: var(--color-primary);
   margin-bottom: 0.75rem;
 }
-[data-theme="dark"] .card h3 { color: var(--color-text); }
 
 /* Grade de 3 colunas para os cards "Sobre mim" */
 .about-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
 }
 
@@ -466,7 +439,6 @@ a:hover { color: var(--color-accent); }
   color: var(--color-primary);
   margin-bottom: 0.25rem;
 }
-[data-theme="dark"] .timeline-title { color: var(--color-text); }
 
 .timeline-institution {
   font-size: 0.9rem;
@@ -493,13 +465,11 @@ a:hover { color: var(--color-accent); }
 .tag-done     { background: #dcfce7; color: #166534; }
 .tag-progress { background: #dbeafe; color: #1e40af; }
 
-[data-theme="dark"] .tag-done     { background: #14532d; color: #86efac; }
-[data-theme="dark"] .tag-progress { background: #1e3a5f; color: #93c5fd; }
 
 /* Grade de cursos livres */
 .courses-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 1.25rem;
 }
 
@@ -534,7 +504,6 @@ a:hover { color: var(--color-accent); }
   color: var(--color-primary);
   margin-bottom: 0.25rem;
 }
-[data-theme="dark"] .language-name { color: var(--color-text); }
 
 .language-level { font-size: 0.85rem; color: var(--color-muted); }
 
@@ -548,7 +517,7 @@ a:hover { color: var(--color-accent); }
 
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1.5rem;
 }
 
@@ -584,14 +553,13 @@ a:hover { color: var(--color-accent); }
   flex-direction: column;
 }
 
-.portfolio-card-body h3 {
+.portfolio-card-body h2 {
   font-family: var(--font-heading);
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--color-primary);
   margin-bottom: 0.5rem;
 }
-[data-theme="dark"] .portfolio-card-body h3 { color: var(--color-text); }
 
 .portfolio-card-body p {
   font-size: 0.95rem;
@@ -627,14 +595,13 @@ a:hover { color: var(--color-accent); }
   align-items: start;
 }
 
-.contact-info h3 {
+.contact-info h2, .contact-form h2 {
   font-family: var(--font-heading);
   font-size: 1.3rem;
   font-weight: 700;
   color: var(--color-primary);
   margin-bottom: 0.75rem;
 }
-[data-theme="dark"] .contact-info h3 { color: var(--color-text); }
 
 .contact-info > p {
   color: var(--color-muted);
@@ -723,47 +690,13 @@ textarea.form-control {
 }
 .error-msg.visible { display: block; }
 
-/* SUCESSO DO FORMULÁRIO */
-.modal-overlay {
-  display: none;             
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 2000;
-  align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(4px);
+#draftHelp { margin: 0.5rem 0 1.25rem; color: var(--color-muted); }
+.contact-link-item, .footer-links a { overflow-wrap: anywhere; }
+.contact-grid > * { min-width: 0; }
+.btn:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
 }
-.modal-overlay.open { display: flex; }
-
-.modal-box {
-  background: var(--color-card-bg);
-  border-radius: var(--radius);
-  padding: 2.5rem;
-  max-width: 420px;
-  width: 90%;
-  text-align: center;
-  box-shadow: var(--shadow-lg);
-  animation: modalIn 0.3s ease;
-}
-
-@keyframes modalIn {
-  from { opacity: 0; transform: scale(0.88) translateY(-20px); }
-  to   { opacity: 1; transform: scale(1)    translateY(0); }
-}
-
-.modal-icon  { font-size: 3.5rem; margin-bottom: 1rem; }
-
-.modal-title {
-  font-family: var(--font-heading);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  margin-bottom: 0.5rem;
-}
-[data-theme="dark"] .modal-title { color: var(--color-text); }
-
-.modal-text { color: var(--color-muted); margin-bottom: 1.75rem; }
 
 /* RODAPÉ */
 .footer {
@@ -772,7 +705,6 @@ textarea.form-control {
   padding: 2.5rem 0;
   text-align: center;
 }
-[data-theme="dark"] .footer { background: #070f1e; }
 
 .footer p { margin-bottom: 0.75rem; font-size: 0.9rem; }
 
@@ -791,12 +723,12 @@ textarea.form-control {
 .footer-links a:hover { color: var(--color-accent); }
 
 /* ANIMAÇÕES DE ENTRADA */
-.fade-in {
+.fade-in.animate {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.65s ease, transform 0.65s ease;
 }
-.fade-in.visible {
+.fade-in.animate.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -840,7 +772,6 @@ textarea.form-control {
     flex-direction: column;
     text-align: center;
   }
-  .hero-badges  { justify-content: center; }
   .hero-actions { justify-content: center; }
   .hero-photo   { width: 170px; height: 170px; }
 }

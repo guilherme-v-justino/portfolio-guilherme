@@ -1,7 +1,6 @@
 /* ================================================================
    PORTFÓLIO PESSOAL - Guilherme Vicente Justino
    Disciplina: Fundamentos da Programação Web - UNINTER
-   RU: 5469817
    Arquivo: js/script.js
 ================================================================ */
 
@@ -31,7 +30,8 @@ function initHamburger() {
   btn.addEventListener('click', function () {
     var isOpen = menu.classList.toggle('open');
     btn.classList.toggle('open', isOpen);
-    btn.setAttribute('aria-expanded', String(isOpen)); // acessibilidade
+    btn.setAttribute('aria-expanded', String(isOpen));
+    btn.setAttribute('aria-label', isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'); // acessibilidade
   });
 
   var links = menu.querySelectorAll('.nav-link');
@@ -40,6 +40,7 @@ function initHamburger() {
       menu.classList.remove('open');
       btn.classList.remove('open');
       btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Abrir menu de navegação');
     });
   });
 }
@@ -77,6 +78,7 @@ function initScrollAnimations() {
   var elements = document.querySelectorAll('.fade-in');
   if (!elements.length) return;
 
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var observer = new IntersectionObserver(
     function (entries) {
       entries.forEach(function (entry) {
@@ -90,19 +92,16 @@ function initScrollAnimations() {
   );
 
   elements.forEach(function (el) {
+    el.classList.add('animate');
     observer.observe(el);
   });
 }
 
 /* FORMULÁRIO DE CONTATO*/
 function initContactForm() {
-  var form          = document.getElementById('contactForm');
-  var modalOverlay  = document.getElementById('modalSuccess');
-  var modalClose    = document.getElementById('modalClose');
-
+  var form = document.getElementById('contactForm');
   if (!form) return;
 
- 
   var inputs = form.querySelectorAll('.form-control');
   inputs.forEach(function (input) {
 
@@ -118,7 +117,7 @@ function initContactForm() {
   });
 
   form.addEventListener('submit', function (e) {
-    e.preventDefault(); // impede o envio real (simulação)
+    e.preventDefault();
 
     var nome     = document.getElementById('nome');
     var email    = document.getElementById('email');
@@ -129,24 +128,16 @@ function initContactForm() {
     var mensagemOk = validateField(mensagem);
 
     if (nomeOk && emailOk && mensagemOk) {
-      form.reset();            // limpa todos os campos do formulário
-      showModal(modalOverlay); // exibe a mensagem de confirmação
+      var recipient = document.getElementById('contactEmail').getAttribute('href');
+      var body = mensagem.value.trim() + '\r\n\r\n' + nome.value.trim() + '\r\n' + email.value.trim();
+      window.location.href = recipient + '?subject=Contato%20pelo%20portf%C3%B3lio&body=' + encodeURIComponent(body);
+    } else {
+      form.querySelector('.error').focus();
     }
   });
 
-  if (modalClose) {
-    modalClose.addEventListener('click', function () {
-      hideModal(modalOverlay);
-    });
-  }
-
-  if (modalOverlay) {
-    modalOverlay.addEventListener('click', function (e) {
-      if (e.target === modalOverlay) {
-        hideModal(modalOverlay);
-      }
-    });
-  }
+  form.querySelector('button[type="submit"]').disabled = false;
+  form.parentElement.hidden = false;
 }
 
 function validateField(input) {
@@ -180,6 +171,7 @@ function validateField(input) {
 function setFieldError(input, hasError, message) {
   var errorEl = document.getElementById(input.id + 'Error');
 
+  input.setAttribute('aria-invalid', String(hasError));
   if (hasError) {
     input.classList.add('error');
     if (errorEl) {
@@ -192,15 +184,6 @@ function setFieldError(input, hasError, message) {
       errorEl.classList.remove('visible');
     }
   }
-}
-
-/* Exibe o modal de sucesso */
-function showModal(overlay) {
-  if (overlay) overlay.classList.add('open');
-}
-
-function hideModal(overlay) {
-  if (overlay) overlay.classList.remove('open');
 }
 
 /* ANO ATUAL NO RODAPÉ*/

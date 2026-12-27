@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR">
 <!--
   ================================================================
   PORTFÓLIO PESSOAL - Guilherme Vicente Justino
   Disciplina: Fundamentos da Programação Web - UNINTER
-  RU: 5469817
   Arquivo: portfolio.html (Portfólio de trabalhos e projetos)
   ================================================================
 -->
@@ -30,7 +29,7 @@
       <ul class="nav-menu" id="navMenu" role="list">
         <li><a href="index.html"     class="nav-link">Sobre mim</a></li>
         <li><a href="formacao.html"  class="nav-link">Formação</a></li>
-        <li><a href="portfolio.html" class="nav-link active">Portfólio</a></li>
+        <li><a href="portfolio.html" class="nav-link active" aria-current="page">Portfólio</a></li>
         <li><a href="contato.html"   class="nav-link">Contato</a></li>
       </ul>
 
@@ -57,118 +56,51 @@
     <section class="section" aria-labelledby="titulo-portfolio">
       <div class="container">
 
-        <h2 class="section-title fade-in" id="titulo-portfolio">Portfólio</h2>
-        <p class="section-subtitle fade-in">Projetos e trabalhos desenvolvidos</p>
-
-        <!-- Texto de apresentação do portfólio -->
-        <p class="portfolio-intro fade-in">
-          Estou no início da minha jornada em desenvolvimento de software e ciência de dados,
-          construindo ativamente meu portfólio técnico. Abaixo estão os projetos que
-          desenvolvei até o momento, disponíveis no meu GitHub. À medida que avanço na
-          graduação em Ciência de Dados e nos cursos complementares, novos projetos serão
-          adicionados continuamente.
-        </p>
-
-        <!-- Grade de cards de projetos -->
+        <h1 class="section-title fade-in" id="titulo-portfolio">Projetos selecionados</h1>
+        <p class="section-subtitle fade-in">Análise em SQL, indicadores em Excel e automação da rotina clínica</p>
         <div class="portfolio-grid">
-
-          <!-- Card 1: Este portfólio -->
-          <article class="portfolio-card fade-in" aria-label="Projeto: Portfólio Pessoal">
-            <!-- Cabeçalho colorido com ícone representativo -->
-            <div class="portfolio-card-header" aria-hidden="true">🌐</div>
+          <article class="portfolio-card fade-in">
+            <div class="portfolio-card-header" aria-hidden="true">📊</div>
             <div class="portfolio-card-body">
-              <h3>Portfólio Pessoal Online</h3>
-              <p>
-                Site de portfólio profissional desenvolvido como atividade prática
-                da disciplina de Fundamentos da Programação Web (UNINTER). Estrutura
-                multi-página com tema claro/escuro, menu responsivo e formulário
-                validado em JavaScript puro — sem frameworks ou bibliotecas externas.
-              </p>
-              <!-- Tags das tecnologias utilizadas -->
-              <div class="portfolio-tags" aria-label="Tecnologias utilizadas">
-                <span class="tech-tag">HTML5</span>
-                <span class="tech-tag">CSS3</span>
-                <span class="tech-tag">JavaScript</span>
-                <span class="tech-tag">GitHub Pages</span>
+              <h2>FinVoice</h2>
+              <p>Quanto saiu do caixa em fevereiro? Separei compras, parcelas e pagamentos em SQL. No exemplo fictício, foram R$ 50 em compras novas e R$ 150 em pagamentos.</p>
+              <div class="portfolio-tags">
+                <span class="tech-tag">SQL</span>
+                <span class="tech-tag">SQLite</span>
               </div>
-              <!-- Link para o repositório do projeto -->
-              <a href="https://github.com/guilherme-v-justino"
-                 class="btn btn-primary"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 aria-label="Ver código-fonte do portfólio no GitHub">
-                Ver no GitHub →
-              </a>
+              <a href="https://github.com/guilherme-v-justino/portfolio-impulso#finvoice" class="btn btn-primary">Ver análise e SQL</a>
             </div>
           </article>
-
-          <!-- Card 2: Estudos de Python -->
-          <article class="portfolio-card fade-in" aria-label="Projeto: Estudos em Python">
-            <div class="portfolio-card-header" aria-hidden="true">🐍</div>
+          <article class="portfolio-card fade-in">
+            <div class="portfolio-card-header" aria-hidden="true">📋</div>
             <div class="portfolio-card-body">
-              <h3>Estudos em Python</h3>
-              <p>
-                Repositório com exercícios e projetos desenvolvidos durante os estudos
-                de Python com o professor Gustavo Guanabara (Curso em Vídeo) e no
-                curso de Formação Plena em Análise e Ciência de Dados (Udemy).
-                Inclui desafios de lógica, estruturas de dados e scripts de automação.
-              </p>
-              <div class="portfolio-tags" aria-label="Tecnologias utilizadas">
+              <h2>Pequenos Observadores</h2>
+              <p>Organizei 115 registros de duas turmas em cinco indicadores. O estudo mostra por que uma observação não aplicável precisa de tratamento diferente de uma nota baixa.</p>
+              <div class="portfolio-tags">
+                <span class="tech-tag">Excel</span>
+                <span class="tech-tag">Indicadores</span>
+              </div>
+              <a href="https://github.com/guilherme-v-justino/portfolio-impulso/blob/main/pequenos-observadores.md" class="btn btn-primary">Ler estudo de caso</a>
+            </div>
+          </article>
+          <article class="portfolio-card fade-in">
+            <div class="portfolio-card-header" aria-hidden="true">📅</div>
+            <div class="portfolio-card-body">
+              <h2>Impulso Gestão</h2>
+              <p>O agendamento precisa reservar o horário e uma sessão disponível no pacote. Descrevo como tratei a sincronização e o reenvio de solicitações na clínica.</p>
+              <div class="portfolio-tags">
                 <span class="tech-tag">Python</span>
-                <span class="tech-tag">Lógica de Programação</span>
-                <span class="tech-tag">Algoritmos</span>
+                <span class="tech-tag">SQLite</span>
+                <span class="tech-tag">Firebase</span>
               </div>
-              <a href="https://github.com/guilherme-v-justino"
-                 class="btn btn-primary"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 aria-label="Ver repositório de Python no GitHub">
-                Ver no GitHub →
-              </a>
+              <a href="https://github.com/guilherme-v-justino/portfolio-impulso/blob/main/impulso-gestao.md" class="btn btn-primary">Conhecer o projeto</a>
             </div>
           </article>
+        </div>
 
-          <!-- Card 3: Em construção / Próximos projetos -->
-          <article class="portfolio-card fade-in" aria-label="Próximos projetos em desenvolvimento">
-            <div class="portfolio-card-header" aria-hidden="true">🚀</div>
-            <div class="portfolio-card-body">
-              <h3>Análise de Dados — Em breve</h3>
-              <p>
-                Projeto em desenvolvimento como parte da formação em Ciência de Dados.
-                O objetivo é aplicar técnicas de análise exploratória, visualização e
-                modelagem preditiva em um conjunto de dados real, utilizando Python,
-                Pandas e bibliotecas de visualização como Matplotlib e Seaborn.
-              </p>
-              <div class="portfolio-tags" aria-label="Tecnologias previstas">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">Pandas</span>
-                <span class="tech-tag">Matplotlib</span>
-                <span class="tech-tag">Seaborn</span>
-              </div>
-              <!-- Projeto ainda não publicado -->
-              <button class="btn btn-outline"
-                      disabled
-                      aria-label="Projeto em desenvolvimento, ainda não disponível"
-                      style="cursor: not-allowed; opacity: 0.6;">
-                Em desenvolvimento…
-              </button>
-            </div>
-          </article>
-
-        </div><!-- /portfolio-grid -->
-
-        <!-- Link direto para o perfil GitHub -->
-        <div style="text-align: center; margin-top: 3rem;" class="fade-in">
-          <p style="color: var(--color-muted); margin-bottom: 1rem;">
-            Acompanhe minha evolução e confira todos os repositórios no GitHub
-          </p>
-          <a href="https://github.com/guilherme-v-justino"
-             class="btn btn-primary"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Ver perfil completo no GitHub">
-            🐙 Acessar perfil no GitHub
-          </a>
+        <div class="hero-actions" style="justify-content: center; margin-top: 2rem;">
+          <a class="btn btn-primary" href="https://github.com/guilherme-v-justino/portfolio-impulso">Portfólio completo</a>
+          <a class="btn btn-outline" href="https://github.com/guilherme-v-justino/portfolio-guilherme">Código deste site acadêmico</a>
         </div>
 
       </div>
